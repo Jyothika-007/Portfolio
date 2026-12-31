@@ -232,7 +232,8 @@ function release(){if(playing&&ctx.state!=="running")ctx.resume()}
 window.__sound=start;
 /* every globe click plays the music, even if sound was turned off */
 window.__replaySound=function(){var first=!entered;start();if(!first&&ctx)SFX.intro()};
-if(calm)document.addEventListener("click",function f(e){document.removeEventListener("click",f);if(!playing&&!(e.target.closest&&e.target.closest("#sound")))start()});
+/* if the intro began without a tap, the first tap anywhere starts the music */
+document.addEventListener("click",function f(e){document.removeEventListener("click",f);if(!playing&&!(e.target.closest&&e.target.closest("#sound")))start()});
 document.addEventListener("visibilitychange",function(){if(ctx&&playing)document.hidden?ctx.suspend():ctx.resume()});
 
 /* soft transitions and sounds for what the visitor does */
@@ -752,16 +753,10 @@ html.ps-flying .hero h1 span.ps-o-globe{visibility:hidden}
     var lineR = document.createElement("div");
     lineR.className = "ps-line";
 
-    var skip = document.createElement("button");
-    skip.id = "ps-skip";
-    skip.type = "button";
-    skip.textContent = "Skip";
-
     overlay.appendChild(lineL);
     overlay.appendChild(lineR);
     overlay.appendChild(numEl);
     overlay.appendChild(pctEl);
-    overlay.appendChild(skip);
     document.body.appendChild(overlay);
     activeLoader = overlay;
 
@@ -788,17 +783,18 @@ html.ps-flying .hero h1 span.ps-o-globe{visibility:hidden}
       ring.style.cssText = "position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;border:2px solid #8c85ff;box-shadow:0 0 18px #8c85ff";
       ring.animate([{ transform: "scale(.8)", opacity: 1 }, { transform: "scale(1.5)", opacity: 0 }], { duration: 1400, iterations: Infinity });
       go.appendChild(ring);
+      /* the intro waits for this tap, because browsers only allow sound after one */
+      var hint = document.createElement("span");
+      hint.textContent = "Tap to enter";
+      hint.style.cssText = "position:absolute;left:0;right:0;top:calc(50% + 72px);text-align:center;color:#f4f3ff;font:600 15px/1.4 system-ui,sans-serif";
+      go.appendChild(hint);
       var begin = function(withSound) {
         if (t0 !== null) return;
-        clearTimeout(wait);
         if (withSound && window.__sound) window.__sound();
         t0 = performance.now();
         go.remove();
       };
-      /* nobody is left waiting: after 5 seconds the intro runs without sound */
-      var wait = setTimeout(function() { begin(false); }, 5000);
       go.addEventListener("click", function() { begin(true); });
-      skip.style.zIndex = 6;
       overlay.appendChild(go);
       go.focus({ preventScroll: true });
     }
@@ -839,7 +835,6 @@ html.ps-flying .hero h1 span.ps-o-globe{visibility:hidden}
       }, 580);
     }
 
-    skip.addEventListener("click", finish);
     ["wheel","touchmove"].forEach(function(type) {
       overlay.addEventListener(type, function(e) { e.preventDefault(); e.stopPropagation(); }, { passive: false });
     });
@@ -1225,5 +1220,15 @@ var wait=setInterval(function(){
 },100);
 })();
 </script>
+<style id="tab-align">
+/* Projects and Skills: same heading position and size as the other tabs */
+#journey [role=tabpanel]>section{margin-top:0;padding-top:0}
+#journey [role=tabpanel]>section>h2{font-family:inherit;font-size:28px;line-height:normal;margin:0 0 24px;text-align:left}
+</style>
+<style id="hero-lower">
+/* move the whole hero, PORTFOLIO background included: change 48px / 24px to adjust */
+.hero{margin-top:48px!important}
+@media (max-width:600px){.hero{margin-top:24px!important}}
+</style>
 </body>
 </html>
