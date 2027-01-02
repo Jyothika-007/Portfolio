@@ -5826,8 +5826,9 @@ var tries=0,wait=setInterval(function(){
 @media(prefers-reduced-motion:reduce){#approach *{animation:none!important;transition:none!important}}
 #approach .art{align-self:center;opacity:.25;scale:.92;transition:opacity .5s,scale .5s}
 #approach .art svg{display:block;width:100%;height:auto;max-width:340px;margin:auto}
-#approach .art img{display:block;width:100%;height:auto;max-width:300px;margin:auto;filter:drop-shadow(0 0 18px #8c85ff73) drop-shadow(0 0 42px #673de659);animation:artFloat 5s ease-in-out infinite}
-@keyframes artFloat{50%{translate:0 -10px}}
+#approach .art{position:relative;isolation:isolate}
+#approach .art:before{content:"";position:absolute;inset:-6%;z-index:-1;pointer-events:none;background:radial-gradient(closest-side,#8c85ff4d,#673de626 55%,transparent)}
+#approach .art img{display:block;width:100%;height:auto;max-width:300px;margin:auto}
 #approach .art.on{opacity:1;scale:1}
 @media(max-width:699px){#approach .art{padding-bottom:24px}}
 </style>
@@ -5919,6 +5920,12 @@ html.lenis{scroll-behavior:auto!important}
 html,body{overflow-x:clip}
 /* phones and tablets: sound button sits in the top bar so it never covers text */
 @media(max-width:1024px){html body #sound{top:calc(10px + env(safe-area-inset-top,0px));bottom:auto;right:72px;width:40px;height:40px;z-index:2147482000}}
+/* no sound button over the globe intro */
+body:has(#ps-loader:not(.ps-fade)) #sound{visibility:hidden}
+/* smoother fast scrolling: hold looping effects while the page moves, no live blur */
+html.scrolling #approach svg *,html.scrolling #tap-marquee .run,html.scrolling .tapx *,html.scrolling .tapx *:before,html.scrolling .stars i,html.scrolling #sphere span i{animation-play-state:paused!important}
+.tapx-glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#journey>[role=tabpanel]{will-change:opacity}
 </style>
 <script>
 /* Mobile navigation menu */
