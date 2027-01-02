@@ -191,6 +191,7 @@ footer{padding-bottom:88px!important}
 @media (min-width:600px) and (max-width:899px){html body #journey{padding-left:200px}}
 @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
 @media (max-width:860px) and (max-height:500px) and (orientation:landscape){.hero>div[aria-hidden=true]:not(.hero-bg):empty{display:none}}
+@media (max-width:599px){html #dial{display:none}}
 </style>
 </head>
 <body>
@@ -4731,7 +4732,7 @@ window.__sound=start;
 /* every globe click plays the music, even if sound was turned off */
 window.__replaySound=function(){var first=!entered;start();if(!first&&ctx)SFX.intro()};
 /* if the intro began without a tap, the first tap anywhere starts the music */
-document.addEventListener("click",function f(e){document.removeEventListener("click",f);if(!playing&&!(e.target.closest&&e.target.closest("#sound")))start()});
+document.addEventListener("click",function f(e){document.removeEventListener("click",f);if(!matchMedia("(pointer:coarse)").matches&&!playing&&!(e.target.closest&&e.target.closest("#sound")))start()});
 document.addEventListener("visibilitychange",function(){if(ctx&&playing)document.hidden?ctx.suspend():ctx.resume()});
 
 /* soft transitions and sounds for what the visitor does */
@@ -4773,7 +4774,7 @@ if(calm){canvas.remove();return}
 
 /* slowly moving particles */
 var c=canvas.getContext("2d"),W,H,dots=[];
-function size(){var r=1;W=innerWidth;H=innerHeight;canvas.width=W*r;canvas.height=H*r;c.setTransform(r,0,0,r,0,0)}
+function size(){if(W===innerWidth&&Math.abs(H-innerHeight)<150)return;var r=1;W=innerWidth;H=innerHeight;canvas.width=W*r;canvas.height=H*r;c.setTransform(r,0,0,r,0,0)}
 size();addEventListener("resize",size);
 for(var i=0;i<(W<600?35:80);i++)dots.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+0.6,vx:(Math.random()-0.5)*8,vy:-(Math.random()*12+4),a:Math.random()*0.5+0.2});
 var last=0;
