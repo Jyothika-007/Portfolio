@@ -191,7 +191,21 @@ footer{padding-bottom:88px!important}
 @media (min-width:600px) and (max-width:899px){html body #journey{padding-left:200px}}
 @media (max-width:900px){.contact-grid{grid-template-columns:1fr}}
 @media (max-width:860px) and (max-height:500px) and (orientation:landscape){.hero>div[aria-hidden=true]:not(.hero-bg):empty{display:none}}
-@media (max-width:599px){html #dial{display:none}}
+@media (max-width:899px){html #dial.on{opacity:1;visibility:visible;transform:none}}
+@media (max-width:599px){
+  html body #journey{padding-left:72px;padding-right:14px}
+  html #dial:before{display:none}
+  html #dial .ring{left:-502px}
+  html #dial .ticks{left:-486px}
+  html #dial .comet{left:11px}
+  html #dial button{margin-left:-26px}
+  html #dial small{display:none}
+  html #dial b{font-size:15px}
+  html #dial [aria-current=true] b{font-size:26px}
+  html #journey .ring.pring{width:min(300px,100%)}
+  html #journey #stack3d ul{grid-template-columns:1fr}
+}
+@media (max-width:860px){html.scrolling .stars i,html.scrolling #sphere span i{animation-play-state:paused}#sphere{content-visibility:auto;contain-intrinsic-size:auto 420px}}
 </style>
 </head>
 <body>
@@ -4732,7 +4746,7 @@ window.__sound=start;
 /* every globe click plays the music, even if sound was turned off */
 window.__replaySound=function(){var first=!entered;start();if(!first&&ctx)SFX.intro()};
 /* if the intro began without a tap, the first tap anywhere starts the music */
-document.addEventListener("click",function f(e){document.removeEventListener("click",f);if(!matchMedia("(pointer:coarse)").matches&&!playing&&!(e.target.closest&&e.target.closest("#sound")))start()});
+document.addEventListener("click",function f(e){document.removeEventListener("click",f);if(!playing&&!(e.target.closest&&e.target.closest("#sound")))start()});
 document.addEventListener("visibilitychange",function(){if(ctx&&playing)document.hidden?ctx.suspend():ctx.resume()});
 
 /* soft transitions and sounds for what the visitor does */
@@ -4762,7 +4776,7 @@ document.addEventListener("click",function(e){
 
 <script>
 (function(){var t=0;window.__scrolling=false;
-addEventListener("scroll",function(){window.__scrolling=true;clearTimeout(t);t=setTimeout(function(){window.__scrolling=false},160)},{passive:true});
+addEventListener("scroll",function(){window.__scrolling=true;document.documentElement.classList.add("scrolling");clearTimeout(t);t=setTimeout(function(){window.__scrolling=false;document.documentElement.classList.remove("scrolling")},160)},{passive:true});
 window.__paused=function(){var p=document.getElementById("player");return window.__scrolling||!!(p&&p.open)};})();
 </script>
 <canvas id="dust" aria-hidden="true"></canvas>
